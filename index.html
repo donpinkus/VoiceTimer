@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Timer - MLB</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Voice Timer</h1>
+            <p class="subtitle">Say <span class="wake-word">"MLB"</span> followed by your command</p>
+        </header>
+
+        <section class="voice-status">
+            <div class="status-indicator" id="statusIndicator">
+                <div class="pulse-ring"></div>
+                <div class="status-icon" id="statusIcon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                        <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+                    </svg>
+                </div>
+            </div>
+            <p class="status-text" id="statusText">Listening for "MLB"...</p>
+            <div class="transcript-container" id="transcriptContainer">
+                <p class="transcript" id="transcript"></p>
+            </div>
+        </section>
+
+        <section class="command-feedback" id="commandFeedback">
+            <div class="feedback-message" id="feedbackMessage"></div>
+        </section>
+
+        <section class="command-help">
+            <h3>Voice Commands</h3>
+            <ul>
+                <li><strong>Create:</strong> "Set timer for 5 minutes" or "Set timer for 2 minutes 30 seconds check email"</li>
+                <li><strong>Change:</strong> "Change Timer 1 to 10 minutes"</li>
+                <li><strong>Delete:</strong> "Delete Timer 1" or "Clear Timer 2"</li>
+            </ul>
+        </section>
+
+        <section class="timers-section">
+            <h2>Active Timers</h2>
+            <div class="timers-grid" id="timersGrid">
+                <div class="no-timers" id="noTimers">
+                    <p>No active timers</p>
+                    <p class="hint">Say "MLB set timer for 5 minutes" to create one</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="alarm-overlay" id="alarmOverlay">
+        <div class="alarm-content">
+            <div class="alarm-icon">⏰</div>
+            <h2>Timer Complete!</h2>
+            <p class="alarm-timer-name" id="alarmTimerName"></p>
+            <button class="dismiss-btn" id="dismissAlarm">Dismiss</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
